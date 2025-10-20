@@ -1,0 +1,25 @@
+<h1 class="mt-4">Admin Dashboard</h1>
+<p class="lead">Active sessions:</p>
+
+<table class="table table-striped">
+  <thead>
+    <tr><th>Session ID</th><th>User ID</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% if (sessions && sessions.length) { %>
+      <% sessions.forEach(function(s) { %>
+        <tr>
+          <td style="max-width: 360px; overflow-wrap: anywhere;"><%= s.sid %></td>
+          <td><%= s.userId %></td>
+          <td>
+            <form action="/admin/revoke/<%= s.sid %>" method="POST" onsubmit="return confirm('Revoke this session?')">
+              <button class="btn btn-sm btn-danger">Revoke</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="3">No sessions.</td></tr>
+    <% } %>
+  </tbody>
+</table>
